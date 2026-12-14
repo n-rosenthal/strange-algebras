@@ -4,3 +4,4 @@ defaultTargets = ["strangeAlgebras"]
 
 [[lean_lib]]
 name = "strangeAlgebras"
+globs = ["strangeAlgebras.+"]
