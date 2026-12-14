@@ -1,0 +1,14 @@
+# Rust
+rust/target/
+**/*.rs.bk
+Cargo.lock
+
+# Lean
+lean/.lake/
+lean/build/
+
+# Editores
+.vscode/
+.idea/
+*.swp
+.DS_Store

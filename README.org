@@ -1,0 +1,9 @@
+#+TITLE: Strange Algebras
+
+Projeto de estudo e formalização de álgebras (grupos finitos, etc.)
+com implementações em Rust e formalização em Lean 4.
+
+* Estrutura
+- =docs/= :: notas em Org-mode
+- =rust/= :: bibliotecas e exemplos em Rust
+- =lean/= :: formalização em Lean 4

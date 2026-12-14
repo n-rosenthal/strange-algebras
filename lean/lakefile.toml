@@ -1,0 +1,6 @@
+name = "strangeAlgebras"
+version = "0.1.0"
+defaultTargets = ["strangeAlgebras"]
+
+[[lean_lib]]
+name = "strangeAlgebras"

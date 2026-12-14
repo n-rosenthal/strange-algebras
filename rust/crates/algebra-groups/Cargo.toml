@@ -1,0 +1,7 @@
+[package]
+name = "algebra-groups"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+algebra-core = { path = "../algebra-core" }

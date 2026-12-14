@@ -1,0 +1,8 @@
+#+TITLE: Arquitetura
+
+* Rust
+- =algebra-core= :: traits e tipos básicos
+- =algebra-groups= :: grupos concretos (cíclicos, etc.)
+
+* Lean
+- =strangeAlgebras.Groups.Basic= :: definições básicas de grupos
