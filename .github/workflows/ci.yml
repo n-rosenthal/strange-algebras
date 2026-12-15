@@ -1,5 +1,4 @@
 cd ~/org/roam/project-code/strange-algebras
-mkdir -p .github/workflows
 cat > .github/workflows/ci.yml <<'EOF'
 name: CI
 
@@ -16,7 +15,7 @@ on:
       - 'rust/**'
       - 'lean/**'
       - '.github/workflows/**'
-    workflow_dispatch:
+  workflow_dispatch:
 
 env:
   CARGO_TERM_COLOR: always
