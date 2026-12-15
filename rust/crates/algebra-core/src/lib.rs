@@ -25,6 +25,8 @@ pub use lang::{BinaryOperation, Expression, Literal, UnaryOperation};
 /// ```
 pub trait Group {
     fn identity() -> Self;
+    #[must_use]
     fn op(&self, other: &Self) -> Self;
+    #[must_use]
     fn inverse(&self) -> Self;
 }
