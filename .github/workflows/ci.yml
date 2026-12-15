@@ -30,7 +30,7 @@ jobs:
       run:
         working-directory: rust
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install Rust toolchain (pinned via rust/rust-toolchain.toml)
         uses: dtolnay/rust-toolchain@1.100.1
@@ -64,7 +64,7 @@ jobs:
       run:
         working-directory: lean
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install elan
         run: |
