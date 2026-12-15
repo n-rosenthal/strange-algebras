@@ -1,5 +1,7 @@
 #+TITLE: Strange Algebras
 
+[[https://github.com/n-rosenthal/strange-algebras/actions/workflows/ci.yml][https://github.com/n-rosenthal/strange-algebras/actions/workflows/ci.yml/badge.svg]]
+
 Projeto de estudo e formalização de álgebras (grupos finitos, etc.)
 com implementações em Rust e formalização em Lean 4.
 
@@ -7,3 +9,7 @@ com implementações em Rust e formalização em Lean 4.
 - =docs/= :: notas em Org-mode
 - =rust/= :: bibliotecas e exemplos em Rust
 - =lean/= :: formalização em Lean 4
+
+* Licença
+
+Licenciado sob [[file:LICENSE-MIT][MIT]] ou [[file:LICENSE-APACHE][Apache-2.0]], à sua escolha.
