@@ -1,5 +1,3 @@
-cd ~/org/roam/project-code/strange-algebras
-cat > .github/workflows/ci.yml <<'EOF'
 name: CI
 
 on:
@@ -85,4 +83,3 @@ jobs:
 
       - name: Build
         run: lake build
-EOF
