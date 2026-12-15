@@ -77,7 +77,7 @@ impl<G: Group + Clone> UnaryOperation<GroupExpr<G>> for InvOp {
 impl<G: fmt::Display> fmt::Display for GroupExpr<G> {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            GroupExpr::One => write!(f, "1"),
+            GroupExpr::One => write!(f, "e"),
             GroupExpr::Atom(g) => write!(f, "{g}"),
             GroupExpr::Inv(e) => write!(f, "({e})⁻¹"),
             GroupExpr::Mul(a, b) => write!(f, "({a} * {b})"),
@@ -89,7 +89,7 @@ impl<G: fmt::Display> fmt::Display for GroupExpr<G> {
 ///
 /// Em BNF:
 /// ```text
-/// Expr ::= "1" | ATOM | Expr "⁻¹" | Expr "*" Expr
+/// Expr ::= "e" | ATOM | Expr "⁻¹" | Expr "*" Expr
 /// ```
 pub const GROUP_GRAMMAR: Grammar = Grammar {
     name: "GroupExpr",
@@ -99,7 +99,7 @@ pub const GROUP_GRAMMAR: Grammar = Grammar {
         alternatives: &[
             Alternative {
                 name: "one",
-                pattern: &[Symbol::Terminal("1")],
+                pattern: &[Symbol::Terminal("e")],
             },
             Alternative {
                 name: "atom",

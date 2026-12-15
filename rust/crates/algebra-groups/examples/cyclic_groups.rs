@@ -1,6 +1,7 @@
 //! Exemplo: linguagem de expressões sobre o grupo cíclico Z/5Z.
 use algebra_core::{BinaryOperation, Expression, Group, UnaryOperation};
 use algebra_groups::cyclic::CyclicGroup;
+use algebra_groups::parser::parse;
 use algebra_groups::{GroupExpr, InvOp, MulOp, GROUP_GRAMMAR};
 
 fn main() {
@@ -30,7 +31,12 @@ fn main() {
     // Constrói via descritores de operação (traços).
     let e2 = MulOp.apply(a.clone(), InvOp.apply(b.clone()));
     assert_eq!(e2, e);
-    assert_eq!(e2.eval(), Z5::new(4));
+
+    // Faz o parse de uma string: a AST deve ser a mesma que construímos
+    // pela API acima.
+    let parsed: E = parse("2 * 3⁻¹", Z5::new).unwrap();
+    assert_eq!(parsed, e);
+    println!("parsed    : {parsed}  →  {}", parsed.eval());
 
     // Lei do inverso em ação: a * a⁻¹ = 1 para todo a.
     for n in 0..5 {
