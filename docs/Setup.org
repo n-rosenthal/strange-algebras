@@ -1,0 +1,39 @@
+
+* Passo 9 — implementação inicial e licenciamento (2026-12-15)
+
+- =CyclicGroup= implementa =Group= (=identity=, =op=, =inverse= módulo N).
+- =examples/cyclic_groups.rs= demonstra Z/5Z com =assert_eq!=.
+- Licença dual MIT/Apache-2.0 na raiz; campos =license= herdados via
+  =[workspace.package]=.
+- =rust/rust-toolchain.toml= pina =1.100.1=, espelhando =lean-toolchain=.
+- CI: =concurrency:= serializa runs por ref; Rust pinado no action
+  =dtolnay/rust-toolchain@1.100.1=.
+- Avisos do CI =unused_dependencies= (Cargo) e =Node.js 20= (cosmético)
+  documentados; corrida de cache resolvida com =concurrency:=.
+
+* Passo 10 — formalização inicial e testes (2026-12-15)
+
+- Rust:
+  - =CyclicGroup= ganhou =try_new=, =assert!(N > 0)= em =new=, e
+    suíte de testes cobrindo os quatro axiomas de grupo mais
+    redução módulo N e caso degenerado =N = 0=.
+  - =algebra-core= ganhou doctest no trait =Group=.
+- Lean:
+  - =GroupStub= substituído por =strangeAlgebras.Groups.Group= com
+    axiomas completos.
+  - Teorema =inv_eq_of_mul_eq_one= (via =calc=).
+  - Instância =Group Unit= demonstra que os axiomas são habitáveis.
+- Dependabot configurado para =github-actions= e =cargo=.
+- README atualizado com badge, estrutura e conteúdo.
+
+* Próximos passos
+
+- [ ] Adicionar =mathlib= ao =lakefile.toml= para formalização em
+      escala (grupos cíclicos, teorema de Lagrange, etc.).
+- [ ] Formalizar =CyclicGroup= em Lean como =Fin n= com aritmética
+      módulo =n=.
+- [ ] Provar em Lean a mesma propriedade testada em Rust
+      (=∀ a, a * a⁻¹ = 1=).
+- [ ] Considerar =actions/checkout@v5= e =actions/cache@v5= quando o
+      runner do GitHub confirmar suporte (hoje =v4= funciona; o aviso
+      de Node 20 é cosmético).

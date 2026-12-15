@@ -10,6 +10,20 @@ com implementações em Rust e formalização em Lean 4.
 - =rust/= :: bibliotecas e exemplos em Rust
 - =lean/= :: formalização em Lean 4
 
+* Conteúdo
+
+- Rust:
+  - =algebra-core= :: trait =Group= (com doctest)
+  - =algebra-groups= :: =CyclicGroup<N>= (Z/NZ) implementando =Group=,
+    com suíte de testes (identidade, inverso, associatividade, redução
+    módulo N, e =try_new= para ordem zero).
+- Lean:
+  - =strangeAlgebras.Groups.Group= :: axiomas de grupo
+    (=one=, =mul=, =inv=, =one_mul=, =mul_one=, =mul_assoc=,
+    =inv_mul_cancel=).
+  - =inv_eq_of_mul_eq_one= :: unicidade do inverso.
+  - =Group Unit= :: exemplo de grupo trivial (prova de habitabilidade).
+
 * Licença
 
 Licenciado sob [[file:LICENSE-MIT][MIT]] ou [[file:LICENSE-APACHE][Apache-2.0]], à sua escolha.
