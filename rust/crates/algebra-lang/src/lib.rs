@@ -1,16 +1,17 @@
 //! Linguagem de expressões algébricas.
 //!
 //! Contém:
-//! - a sintaxe (`GroupExpr<G>`) — termo-álgebra livre;
-//! - descritores de operação (`MulOp`, `InvOp`);
-//! - a gramática declarativa (`GROUP_GRAMMAR`);
-//! - o parser recursive-descent (`parse`, `tokenize`).
-//!
-//! Não depende de nenhuma implementação concreta de grupo — apenas
-//! de `algebra-core`.
+//! - a **sintaxe** ([`Term`]) — termo-álgebra livre, agnóstica ao átomo;
+//! - a **semântica** ([`Interp`]) — interpretação genérica;
+//! - a interpretação canônica sobre grupos ([`GroupInterp`]);
+//! - descritores de operação ([`MulOp`], [`InvOp`]);
+//! - a gramática declarativa ([`GROUP_GRAMMAR`]);
+//! - o parser recursive-descent ([`parse`], [`tokenize`]).
 
-pub mod expr;
+pub mod interp;
 pub mod parser;
+pub mod term;
 
-pub use expr::{GroupExpr, InvOp, MulOp, GROUP_GRAMMAR};
+pub use interp::GroupInterp;
 pub use parser::{parse, tokenize, ParseError, Token};
+pub use term::{Interp, InvOp, MulOp, Term, GROUP_GRAMMAR};

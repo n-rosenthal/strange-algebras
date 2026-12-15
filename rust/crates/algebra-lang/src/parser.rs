@@ -10,9 +10,7 @@
 
 use std::fmt;
 
-use algebra_core::Group;
-
-use crate::expr::GroupExpr;
+use crate::term::Term;
 
 /// Token produzido pelo lexador.
 ///
@@ -135,7 +133,7 @@ pub fn tokenize(input: &str) -> Result<Vec<Token>, ParseError> {
     Ok(tokens)
 }
 
-/// Faz o parse de `input` em uma [`GroupExpr<G>`].
+/// Faz o parse de `input` em uma [`Term<A>`].
 ///
 /// `atom_of` converte o literal inteiro em um elemento do grupo `G`
 /// (por exemplo, `CyclicGroup::<5>::new` para `Z/5Z`).
@@ -143,10 +141,9 @@ pub fn tokenize(input: &str) -> Result<Vec<Token>, ParseError> {
 /// # Erros
 ///
 /// Devolve o primeiro [`ParseError`] encontrado pelo lexador ou parser.
-pub fn parse<G, F>(input: &str, atom_of: F) -> Result<GroupExpr<G>, ParseError>
+pub fn parse<A, F>(input: &str, atom_of: F) -> Result<Term<A>, ParseError>
 where
-    G: Group + Clone,
-    F: Fn(u32) -> G,
+    F: Fn(u32) -> A,
 {
     let tokens = tokenize(input)?;
     if tokens.is_empty() {
@@ -182,18 +179,16 @@ impl Parser<'_> {
         Some(tok)
     }
 
-    fn parse_expr<G, F>(&mut self, atom_of: &F) -> Result<GroupExpr<G>, ParseError>
+    fn parse_expr<A, F>(&mut self, atom_of: &F) -> Result<Term<A>, ParseError>
     where
-        G: Group + Clone,
-        F: Fn(u32) -> G,
+        F: Fn(u32) -> A,
     {
         self.parse_mul(atom_of)
     }
 
-    fn parse_mul<G, F>(&mut self, atom_of: &F) -> Result<GroupExpr<G>, ParseError>
+    fn parse_mul<A, F>(&mut self, atom_of: &F) -> Result<Term<A>, ParseError>
     where
-        G: Group + Clone,
-        F: Fn(u32) -> G,
+        F: Fn(u32) -> A,
     {
         let mut lhs = self.parse_postfix(atom_of)?;
         while matches!(self.peek(), Some(Token::Star)) {
@@ -204,10 +199,9 @@ impl Parser<'_> {
         Ok(lhs)
     }
 
-    fn parse_postfix<G, F>(&mut self, atom_of: &F) -> Result<GroupExpr<G>, ParseError>
+    fn parse_postfix<A, F>(&mut self, atom_of: &F) -> Result<Term<A>, ParseError>
     where
-        G: Group + Clone,
-        F: Fn(u32) -> G,
+        F: Fn(u32) -> A,
     {
         let mut expr = self.parse_primary(atom_of)?;
         while matches!(self.peek(), Some(Token::Inv)) {
@@ -217,14 +211,13 @@ impl Parser<'_> {
         Ok(expr)
     }
 
-    fn parse_primary<G, F>(&mut self, atom_of: &F) -> Result<GroupExpr<G>, ParseError>
+    fn parse_primary<A, F>(&mut self, atom_of: &F) -> Result<Term<A>, ParseError>
     where
-        G: Group + Clone,
-        F: Fn(u32) -> G,
+        F: Fn(u32) -> A,
     {
         match self.advance() {
-            Some(Token::One) => Ok(GroupExpr::One),
-            Some(Token::Atom(n)) => Ok(GroupExpr::Atom(atom_of(n))),
+            Some(Token::One) => Ok(Term::One),
+            Some(Token::Atom(n)) => Ok(Term::Atom(atom_of(n))),
             Some(Token::LParen) => {
                 let expr = self.parse_expr(atom_of)?;
                 match self.advance() {

@@ -1,14 +1,17 @@
 //! Exemplo: linguagem de expressões sobre o grupo cíclico Z/5Z.
-use algebra_core::{BinaryOperation, Expression, Group, UnaryOperation};
+use algebra_core::{BinaryOperation, Group, UnaryOperation};
 use algebra_groups::cyclic::CyclicGroup;
-use algebra_lang::{parse, GroupExpr, InvOp, MulOp, GROUP_GRAMMAR};
+use algebra_lang::{parse, GroupInterp, InvOp, MulOp, Term, GROUP_GRAMMAR};
 
 fn main() {
     type Z5 = CyclicGroup<5>;
-    type E = GroupExpr<Z5>;
+    type E = Term<Z5>;
 
     // Imprime a gramática declarativa.
-    println!("Gramática: {} (início: {})", GROUP_GRAMMAR.name, GROUP_GRAMMAR.start);
+    println!(
+        "Gramática: {} (início: {})",
+        GROUP_GRAMMAR.name, GROUP_GRAMMAR.start
+    );
     for rule in GROUP_GRAMMAR.rules {
         println!("  {} ::=", rule.lhs);
         for alt in rule.alternatives {
@@ -22,7 +25,9 @@ fn main() {
     let b = E::atom(Z5::new(3));
     let e = a.clone() * b.clone().inv();
     println!("expressão : {e}");
-    println!("avaliação : {}", e.eval());
+    let interp = GroupInterp::<Z5>::new();
+    println!("avaliação (eval_with) : {}", e.eval_with(&interp));
+    println!("avaliação (eval)      : {}", e.eval());
 
     // Constrói via descritores de operação (traços).
     let e2 = MulOp.apply(a.clone(), InvOp.apply(b.clone()));
