@@ -1,18 +1,14 @@
 //! Exemplo: linguagem de expressões sobre o grupo cíclico Z/5Z.
 use algebra_core::{BinaryOperation, Expression, Group, UnaryOperation};
 use algebra_groups::cyclic::CyclicGroup;
-use algebra_groups::parser::parse;
-use algebra_groups::{GroupExpr, InvOp, MulOp, GROUP_GRAMMAR};
+use algebra_lang::{parse, GroupExpr, InvOp, MulOp, GROUP_GRAMMAR};
 
 fn main() {
     type Z5 = CyclicGroup<5>;
     type E = GroupExpr<Z5>;
 
     // Imprime a gramática declarativa.
-    println!(
-        "Gramática: {} (início: {})",
-        GROUP_GRAMMAR.name, GROUP_GRAMMAR.start
-    );
+    println!("Gramática: {} (início: {})", GROUP_GRAMMAR.name, GROUP_GRAMMAR.start);
     for rule in GROUP_GRAMMAR.rules {
         println!("  {} ::=", rule.lhs);
         for alt in rule.alternatives {
@@ -32,8 +28,7 @@ fn main() {
     let e2 = MulOp.apply(a.clone(), InvOp.apply(b.clone()));
     assert_eq!(e2, e);
 
-    // Faz o parse de uma string: a AST deve ser a mesma que construímos
-    // pela API acima.
+    // Faz o parse de uma string: a AST deve ser a mesma que construímos.
     let parsed: E = parse("2 * 3⁻¹", Z5::new).unwrap();
     assert_eq!(parsed, e);
     println!("parsed    : {parsed}  →  {}", parsed.eval());

@@ -2,6 +2,7 @@
 resolver = "2"
 members = [
     "crates/algebra-core",
+    "crates/algebra-lang",
     "crates/algebra-groups",
 ]
 

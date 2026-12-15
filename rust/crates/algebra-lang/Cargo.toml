@@ -1,0 +1,9 @@
+[package]
+name = "algebra-lang"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+algebra-core = { path = "../algebra-core" }

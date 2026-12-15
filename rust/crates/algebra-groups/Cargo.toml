@@ -7,3 +7,6 @@ repository.workspace = true
 
 [dependencies]
 algebra-core = { path = "../algebra-core" }
+
+[dev-dependencies]
+algebra-lang = { path = "../algebra-lang" }

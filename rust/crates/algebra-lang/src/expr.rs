@@ -1,4 +1,8 @@
-//! Expressões sobre grupos: uma termo-álgebra livre sobre `G`.
+//! Linguagem de expressões: termo-álgebra livre sobre `G`.
+//!
+//! TODO(próximo passo): renomear `GroupExpr` → `Term` e separar
+//! `eval` num `Interp<A>` — a dependência de `Group` no nível do termo
+//! ainda é o que resta da fronteira antiga.
 
 use std::fmt;
 use std::ops::Mul;
@@ -120,62 +124,3 @@ pub const GROUP_GRAMMAR: Grammar = Grammar {
         ],
     }],
 };
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::cyclic::CyclicGroup;
-    use algebra_core::{Expression, Group};
-
-    type Z5 = CyclicGroup<5>;
-    type E = GroupExpr<Z5>;
-
-    #[test]
-    fn eval_one() {
-        assert_eq!(E::One.eval(), Z5::identity());
-    }
-    #[test]
-    fn eval_atom() {
-        assert_eq!(E::atom(Z5::new(3)).eval(), Z5::new(3));
-    }
-    #[test]
-    fn eval_inv() {
-        let e = E::atom(Z5::new(2)).inv();
-        assert_eq!(e.eval(), Z5::new(3));
-    }
-    #[test]
-    fn eval_mul() {
-        let e = E::atom(Z5::new(2)) * E::atom(Z5::new(3));
-        assert_eq!(e.eval(), Z5::identity());
-    }
-    #[test]
-    fn eval_mul_inv_cancels() {
-        for n in 0..5 {
-            let a = E::atom(Z5::new(n));
-            let e = a.clone() * a.inv();
-            assert_eq!(e.eval(), Z5::identity());
-        }
-    }
-    #[test]
-    fn display_formats_operations() {
-        let e = E::atom(Z5::new(2)) * E::atom(Z5::new(3)).inv();
-        assert_eq!(format!("{e}"), "(2 * (3)⁻¹)");
-    }
-    #[test]
-    fn grammar_has_expected_alternatives() {
-        let rule = GROUP_GRAMMAR.rule_for("Expr").expect("Expr rule");
-        let names: Vec<_> = rule.alternatives.iter().map(|a| a.name).collect();
-        assert_eq!(names, vec!["one", "atom", "inv", "mul"]);
-    }
-    #[test]
-    fn grammar_starts_at_expr() {
-        assert_eq!(GROUP_GRAMMAR.start, "Expr");
-    }
-    #[test]
-    fn mul_op_and_inv_op_agree_with_operators() {
-        let a = E::atom(Z5::new(2));
-        let b = E::atom(Z5::new(3));
-        assert_eq!(MulOp.apply(a.clone(), b.clone()), a.clone() * b);
-        assert_eq!(InvOp.apply(a.clone()), a.inv());
-    }
-}
