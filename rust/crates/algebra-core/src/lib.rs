@@ -1,4 +1,9 @@
-//! Núcleo algébrico: traits fundamentais.
+//! Núcleo algébrico: traits fundamentais e linguagem de expressões.
+
+pub mod grammar;
+pub mod lang;
+
+pub use lang::{BinaryOperation, Expression, Literal, UnaryOperation};
 
 /// Um grupo: tipo com operação binária associativa, identidade e inverso.
 ///

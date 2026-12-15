@@ -37,3 +37,59 @@
 - [ ] Considerar =actions/checkout@v5= e =actions/cache@v5= quando o
       runner do GitHub confirmar suporte (hoje =v4= funciona; o aviso
       de Node 20 é cosmético).
+
+* Passo 11 — linguagem de expressões e gramáticas declarativas (2026-12-15)
+
+** Traços (em =algebra-core=)
+
+- =Expression= :: avaliação (=[fn eval(&self) -> Self::Value]=).
+- =BinaryOperation<E>= :: descritor de operação binária.
+- =UnaryOperation<E>= :: descritor de operação unária.
+- =Literal<E>= :: descritor de literal.
+
+** Gramática declarativa (em =algebra-core::grammar=)
+
+A gramática é *dado* (=const=), não código:
+
+#+BEGIN_SRC rust
+pub struct Grammar {
+    pub name: &'static str,
+    pub start: &'static str,
+    pub rules: &'static [Rule],
+}
+#+END_SRC
+
+Inspecionável em runtime para documentação, pretty-printing e geração
+de parsers. =GROUP_GRAMMAR= declara a linguagem das expressões de grupo:
+
+#+BEGIN_SRC text
+Expr ::= "1" | ATOM | Expr "⁻¹" | Expr "*" Expr
+#+END_SRC
+
+** Termo-álgebra (em =algebra-groups::expr=)
+
+- =GroupExpr<G>= :: enum com =One=, =Atom(G)=, =Inv=, =Mul=.
+- =impl<G: Group + Clone> Expression for GroupExpr<G>= :: =eval=.
+- =MulOp= / =InvOp= :: descritores que implementam =BinaryOperation=
+  e =UnaryOperation= (e usados no exemplo).
+- =Display= :: pretty-printing.
+
+** Lean
+
+- =Expr (G : Type)= :: tipo indutivo — a gramática é o próprio tipo.
+- =Expr.eval= :: avaliação em qualquer =Group G=.
+- Lemas =eval_one=, =eval_atom=, =eval_inv=, =eval_mul= (por =rfl=).
+- =mul_inv_cancel= :: =a * a⁻¹ = 1= (demonstrado a partir de
+  =inv_mul_cancel= e duplo inverso).
+- =eval_inverse_law= :: =eval (a * a⁻¹) = 1= (usa =mul_inv_cancel=).
+
+* Próximos passos (após este bloco)
+
+- [ ] Parser para =GroupExpr= dirigido pela gramática declarativa
+      (recursive descent guiado por =GROUP_GRAMMAR.rules=).
+- [ ] =Literal= concreto (e.g., =AtomOp<G>=) para completar os quatro
+      traços.
+- [ ] Notação em Lean (=*", ="⁻¹"=) via =infixl= / =postfix=.
+- [ ] Provar =eval_mul_assoc= em Lean (=refl= com a definição).
+- [ ] Adicionar =mathlib= ao =lakefile.toml= para formalização em
+      escala.

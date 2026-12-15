@@ -1,21 +1,42 @@
-//! Exemplo: grupo cíclico Z/5Z.
-use algebra_core::Group;
+//! Exemplo: linguagem de expressões sobre o grupo cíclico Z/5Z.
+use algebra_core::{BinaryOperation, Expression, Group, UnaryOperation};
 use algebra_groups::cyclic::CyclicGroup;
+use algebra_groups::{GroupExpr, InvOp, MulOp, GROUP_GRAMMAR};
 
 fn main() {
     type Z5 = CyclicGroup<5>;
+    type E = GroupExpr<Z5>;
 
-    let two = Z5::new(2);
-    let three = Z5::new(3);
+    // Imprime a gramática declarativa.
+    println!(
+        "Gramática: {} (início: {})",
+        GROUP_GRAMMAR.name, GROUP_GRAMMAR.start
+    );
+    for rule in GROUP_GRAMMAR.rules {
+        println!("  {} ::=", rule.lhs);
+        for alt in rule.alternatives {
+            println!("    | {}  ({} símbolos)", alt.name, alt.pattern.len());
+        }
+    }
+    println!();
 
-    println!("Z/5Z");
-    println!("  2       = {}", two.value());
-    println!("  3       = {}", three.value());
-    println!("  2 + 3   = {}", two.op(&three).value());
-    println!("  -3      = {}", three.inverse().value());
-    println!("  e       = {}", Z5::identity().value());
+    // Constrói via o operador `*` e o método `inv`.
+    let a = E::atom(Z5::new(2));
+    let b = E::atom(Z5::new(3));
+    let e = a.clone() * b.clone().inv();
+    println!("expressão : {e}");
+    println!("avaliação : {}", e.eval());
 
-    assert_eq!(two.op(&three).value(), 0);
-    assert_eq!(three.inverse().value(), 2);
-    assert_eq!(Z5::identity().value(), 0);
+    // Constrói via descritores de operação (traços).
+    let e2 = MulOp.apply(a.clone(), InvOp.apply(b.clone()));
+    assert_eq!(e2, e);
+    assert_eq!(e2.eval(), Z5::new(4));
+
+    // Lei do inverso em ação: a * a⁻¹ = 1 para todo a.
+    for n in 0..5 {
+        let x = E::atom(Z5::new(n));
+        let lhs = x.clone() * x.inv();
+        assert_eq!(lhs.eval(), Z5::identity());
+    }
+    println!("lei do inverso verificada em Z/5Z");
 }
